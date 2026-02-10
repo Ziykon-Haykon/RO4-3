@@ -4,7 +4,7 @@ const catSize = 100;
 let posX = 50;
 let posY = 50;
 let speedX = 3;
-let speedY = 2; 
+let speedY = 2;
 
 function moveCat() {
     const width = window.innerWidth;
@@ -16,16 +16,16 @@ function moveCat() {
     if (posX <= 0 || posX >= width - catSize) speedX = -speedX;
     if (posY <= 0 || posY >= height - catSize) speedY = -speedY;
 
-    if(posX <= 0) posX = 0;
-    if(posX >= width - catSize) posX = width - catSize;
-    if(posY <= 0) posY = 0;
-    if(posY >= height - catSize) posY = height - catSize;
+    if (speedX > 0) {
+        cat.style.transform = 'scaleX(-1)';
+    } else {
+        cat.style.transform = 'scaleX(1)';
+    }
 
     cat.style.left = posX + 'px';
     cat.style.top = posY + 'px';
 
     requestAnimationFrame(moveCat);
 }
-
 
 moveCat();
