@@ -1,0 +1,102 @@
+/* Общие стили */
+body {
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+    background-color: #fff0f5; /* мягкий розовый фон */
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Заголовки */
+h1 {
+    font-size: 2.5rem;
+    color: #ff69b4;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.3rem;
+    color: #ff1493;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+/* Контакты */
+.contacts {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    color: #c71585;
+}
+
+.contacts a {
+    color: #c71585;
+    text-decoration: none;
+}
+
+.contacts a:hover {
+    text-decoration: underline;
+}
+
+/* Параграфы и списки */
+p, li {
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Разделители */
+hr {
+    border: none;
+    border-top: 1px solid #ffd6ec;
+    margin: 30px 0;
+}
+
+/* Flex для хедера */
+.header-flex {
+    display: flex;
+    align-items: center;  /* Выравнивание по вертикали */
+    justify-content: space-between; /* Текст слева, картинка справа */
+    gap: 20px;
+    flex-wrap: wrap; /* Чтобы на мобильных переносилось */
+}
+
+.header-text {
+    flex: 1; /* Текст занимает оставшееся место */
+}
+
+.header-image img.profile-pic {
+    width: 150px; /* Можно менять размер */
+    height: auto;
+    border-radius: 50%; /* Круглая фотка */
+    border: 3px solid #ffb6c1; /* Милый ободок */
+}
+
+
+/* Адаптив для мобильных */
+@media (max-width: 600px) {
+    main {
+        margin: 20px;
+        padding: 20px;
+    }
+}
