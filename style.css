@@ -92,6 +92,12 @@ hr {
     border: 3px solid #ffb6c1; /* Милый ободок */
 }
 
+#cat {
+    position: absolute;
+    width: 100px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
 
 /* Адаптив для мобильных */
 @media (max-width: 600px) {
