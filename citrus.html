@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>citrus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #8c8c8c;
+            margin: 0;
+        }
+        header {
+            background-color: #404040;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        h1 {
+            margin: 0;
+            color: #c3c3c3;
+        }
+        .logo {
+            height: 100px;
+            border-radius: 10px;
+        }
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 40px 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: #505050;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            max-height: 12000px;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.5);
+        }
+        .card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 15px;
+        }
+        .card-title {
+            margin: 0 0 10px 0;
+            color: #c3c3c3;
+            font-size: 18px;
+        }
+        .card-description {
+            margin: 0;
+            color: #b0b0b0;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+        }
+        .modal-content {
+            background-color: #505050;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .modal-title {
+            margin: 0;
+            color: #c3c3c3;
+            font-size: 24px;
+        }
+        .close {
+            color: #b0b0b0;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #ffffff;
+        }
+        .modal-text {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+        footer {
+            background-color: #404040;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-top: 2px solid #505050;
+        }
+        footer p {
+            margin: 0;
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+        footer a {
+            color: #c3c3c3;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer a:hover {
+            color: #ffffff;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #505050 0%, #404040 100%);
+            color: #c3c3c3;
+            text-decoration: none;
+            border-radius: 25px;
+            border: 2px solid #605050;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #605050 0%, #505050 100%);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+            border-color: #c3c3c3;
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img class="logo" src="https://yastatic.net/naydex/yandex-search/zj5dx9Z54/0b09abtcfOG/C7mDgwwz2fLSzR-vZEWwitqlEjMx2NaLt1eRL3D-M1n5hgUX2bFMbjAVNV8GgdNSGZ4-jMeWywscewaWc-3nRYQzS4_Ab5F_XFdTpKGE8k3IYID05JbYA">
+        <h1>Citrus</h1>
+    </header>
+    <main>
+        <div class="cards-container">
+            <div class="card" onclick="openModal(0)">
+                <img src="https://i.pinimg.com/736x/13/3d/f4/133df4118a399eaea8f83df03f445e17.jpg" alt="Карточка 1">
+                <div class="card-content">
+                    <h3 class="card-title">Юзу Айхара</h3>
+                    <p class="card-description">Главная героиня с веселым характером...</p>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openModal(1)">
+                <img src="https://i.pinimg.com/736x/14/0f/43/140f43f4ca0c7ea4104f80f3989a8f42.jpg" alt="Карточка 2">
+                <div class="card-content">
+                    <h3 class="card-title">Мэй Айхара</h3>
+                    <p class="card-description">Спокойная и серьезная сводная сестра...</p>
+                </div>
+            </div>
+            
+            <div class="card" onclick="openModal(2)">
+                <img src="https://yandex-images.clstorage.net/s4j8pv269/156d4feM/jPQ08kCqhGleyszY7aa3LBL-357zA3ArXBW9ubPdRFzx244RCbx9IEpYCD95uD1-K80f6a19pL7mrEFDoZkHrWngMdaVLrB5bopd_Hxnkx0SLguuMmZUyxjgnRmzzSKalpz5F65_Gpcdr4m_XGhNT5oo_lp7ibAP4tylFsJ60zlNReSh0oqVbq8Y3fzNFLTNUv95XHNjlIqLVo8u5qjRisYPekR9vghnvA2Zvkzo_ozuWD66i17RXHMc9yYz-FNY_pWkEzP5Zi8syeyePaa0_zPeKUzCIEVLq7XsrvVagvuXzMuFX5zKZO0dKz3em44czlsfWSpcsKywzER2kJuTup11lNBAObRffKmvvFz1xw3Ab_k8w9JV2luXjn8X2MOaZswJtg4ciMV_Tmsvvfhdru_KLckY7aAt0a0XFbKrM5s9pTRB8tvnLrxIrtwel6e_YZ4p_tHhtriph80vRepgaxa9a9XP_xiF_ix43C-5fy88ms2omQ7wbYCcRUWCm5Oa_jZVQjDotX7du76M_hYFbIDuWg6zkFZ62LeObVR5YAhF_6oWzS1IxY--GFx-yP6Obhk-28oNY7wgvwT1wEmDmU_0REHg-0bczloe3x4V1o6QzAuNs9Nmm2lnv21Xu0PIRRxYNDye-OQNDDpfrmlOHX3LbQqYPDI_g1z1BENKUwi9lWTTgkoFL5yL7ZxtFyefUP86fHIBNhqppG8vZcqBGMY8KcaunlrnvY5aHx4I_w6OOh-J2I2RLkKfl-awutI6ztV08WGaJ3ye2QydDaSUzgCP6h0DsBQbSvRO3ta5gEmkD3nHPH1oFi0u-H7Ni1__vBkv68kdUC_DLEckU1lC-u3lRWIAmXcOnopfHQ2kNN1BDctvgFAkmorXv5_muxHqdfzapMxcKLY-fwhvXKhsbR5on3ipX1NOQv5UtBLZ8-r-9DYSMbsnj9z7nw0s5CSs4gwJjJEwFFkrVnys50pwc" alt="Карточка 3">
+                <div class="card-content">
+                    <h3 class="card-title">История сериала</h3>
+                    <p class="card-description">Захватывающая романтическая история...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <p class="modal-text" id="modalText"></p>
+        </div>
+    </div>
+
+    <footer>
+        <button class="btn" onclick="window.location.href='index.html'">Назад</button>
+    </footer>
+
+    <script>
+        const cardData = [
+            {
+                title: "Юзу Айхара",
+                description: "Юзу - энергичная, оптимистичная и дружелюбная девушка. Она любит моду и макияж, имеет много друзей. После замужества своей матери она вынуждена жить со своей новой сводной сестрой Мэй. Несмотря на холодное отношение Мэй, Юзу упорствует и пытается наладить отношения с ней, что со временем становится глубоким чувством."
+            },
+            {
+                title: "Мэй Айхара",
+                description: "Мэй - тихая, замкнутая и серьезная девушка. Она предпочитает одиночество и имеет немного друзей. Изначально она смотрит на Юзу с безразличием и даже антагонизмом. Однако, по мере развития истории, Мэй медленно открывается и начинает понимать свои истинные чувства к Юзу, борясь с внутренними конфликтами и семейными проблемами."
+            },
+            {
+                title: "История сериала",
+                description: "Citrus - это захватывающая романтическая история о двух сводных сестрах, которые вынуждены жить вместе после того, как их родители поженились. Несмотря на их различия и начальные конфликты, между ними развивается глубокая эмоциональная связь. Сериал исследует сложные темы любви, идентичности и семейных отношений, преодолевая различные препятствия и трудности на пути персонажей к счастью и взаимопониманию."
+            }
+        ];
+
+        function openModal(index) {
+            const modal = document.getElementById('modal');
+            document.getElementById('modalTitle').textContent = cardData[index].title;
+            document.getElementById('modalText').textContent = cardData[index].description;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Функция для скролла вверх
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Показ/скрытие кнопки при скролле
+        window.addEventListener('scroll', function() {
+            const scrollBtn = document.getElementById('scrollBtn');
+            if (window.pageYOffset > 300) {
+                scrollBtn.style.display = 'block';
+            } else {
+                scrollBtn.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
